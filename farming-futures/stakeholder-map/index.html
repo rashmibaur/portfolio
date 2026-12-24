@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farming futures – stakeholder ecosystem</title>
+<meta name="claude:search" content="An interactive relationship map of a farmer's stakeholder ecosystem, drawn as circles with icons and labels joined by dashed connection lines. Drag any circle to move it with its icon and text while the connections follow, click one to light up what it connects to, and pan and zoom the canvas. Similar to a Kumu or FigJam diagram.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view">
+  <div id="world">
+    <svg id="rings" aria-hidden="true"></svg>
+    <svg id="edges" aria-label="Connections between stakeholders"></svg>
+    <div id="nodes"></div>
+  </div>
+</div>
+<div id="hint" hidden>Hover a circle to see its 8 connection points. Drag from one onto another circle, or onto any line, to connect. Click a line to select it (Delete removes it); double-click it for arc options.</div>
+<div id="arcbar" hidden><b>Arc</b><input id="arcsize" type="range" min="-1" max="1" step="0.01" value="0" aria-label="Arc size"><button id="arcflat">Straight</button><button id="arcflip">Flip</button><button id="arcdone">Done</button></div>
+<div id="posbar" hidden><b>Text</b><button data-p="t">Above</button><button data-p="b">Below</button><button data-p="l">Left</button><button data-p="r">Right</button><button id="posreset">Reset</button></div>
+<div id="ctl">
+  <button id="zin" aria-label="Zoom in">+</button>
+  <button id="zout" aria-label="Zoom out">−</button>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

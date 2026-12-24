@@ -1,0 +1,74 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#c9c6bc;color:#111;font-family:"Space Grotesk",system-ui,sans-serif}
+#view{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none}
+#view.panning{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#rings,#edges{position:absolute;left:0;top:0;width:4266px;height:6178px;overflow:visible;pointer-events:none}
+/* connectors and outer rings share one style, fixed on screen so it looks the same at every zoom level */
+#rings .ro,#edges path{fill:none;stroke:#8d897f;stroke-width:1.5px;stroke-dasharray:10 7;stroke-linecap:butt;vector-effect:non-scaling-stroke}
+#edges path{transition:opacity .15s}
+#nodes{position:absolute;left:0;top:0}
+.n{position:absolute;border-radius:50%;background:#fff;cursor:pointer;transition:opacity .15s;touch-action:none}
+.n.drag{cursor:grabbing;z-index:5}
+.ic{position:absolute;background-image:url(icons.webp);background-size:4266px 6178px;background-repeat:no-repeat;pointer-events:none}
+.tx{position:absolute;white-space:pre-wrap;line-height:1.2;user-select:none;-webkit-user-select:none}
+.tx{cursor:grab}
+.tx.drag{cursor:grabbing;z-index:6}
+.tx.st{pointer-events:auto}
+.dim{opacity:.16}
+.f-S{font-family:"Space Grotesk",sans-serif;font-weight:400}
+.f-SB{font-family:"Space Grotesk",sans-serif;font-weight:700}
+.f-I{font-family:Inter,sans-serif;font-weight:400}
+.f-IB{font-family:Inter,sans-serif;font-weight:700}
+.f-BB{font-family:"Barlow Condensed",sans-serif;font-weight:700}
+.f-EB{font-family:"Space Grotesk",sans-serif;font-weight:700}
+#ctl{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:10}
+#ctl button{min-width:44px;min-height:44px;padding:0 14px;border:1px solid #bdb6a6;border-radius:10px;background:#fff;color:#111;font:inherit;font-size:16px;cursor:pointer}
+#ctl button:hover{background:#efeadf}
+#ctl button:focus-visible{outline:2px solid #111;outline-offset:2px}
+#edges .hit{stroke:transparent;stroke-dasharray:none;stroke-width:16px;pointer-events:none}
+#edges .hit{pointer-events:stroke;cursor:pointer}
+#view.edit #edges .hit:hover{stroke:rgba(200,60,40,.25)}
+.n.pick{box-shadow:0 0 0 4px #111}
+#link[aria-pressed=true]{background:#111;color:#fff}
+#hint{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:10;max-width:90vw;padding:8px 14px;border-radius:10px;background:#111;color:#fff;font-size:14px;text-align:center}
+#hint[hidden]{display:none}
+
+#rings .ro{pointer-events:all;cursor:grab}
+.n.ms{box-shadow:0 0 0 4px #2f6fed}
+#box{position:fixed;z-index:9;border:1.5px solid #2f6fed;background:rgba(47,111,237,.1);pointer-events:none}
+
+#edges path.sel{stroke:#111;stroke-width:2.5px;stroke-dasharray:none}
+
+#handles{position:absolute;left:0;top:0;width:4266px;height:6178px;overflow:visible;pointer-events:none}
+#handles .h{fill:#fff;stroke:#2f6fed;stroke-width:2px;vector-effect:non-scaling-stroke;pointer-events:all;cursor:crosshair}
+#handles .h:hover{fill:#2f6fed}
+#handles #pv{fill:none;stroke:#2f6fed;stroke-width:2px;vector-effect:non-scaling-stroke;pointer-events:none}
+#handles .bh{fill:#2f6fed;stroke:#fff;stroke-width:2px;vector-effect:non-scaling-stroke;pointer-events:all;cursor:grab}
+#arcbar,#posbar{position:fixed;z-index:11;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #bdb6a6;border-radius:10px;background:#fff;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+#arcbar[hidden],#posbar[hidden]{display:none}
+#arcbar button,#posbar button{min-height:36px;padding:0 12px;border:1px solid #bdb6a6;border-radius:8px;background:#fff;font:inherit;cursor:pointer}
+#arcbar button:hover,#posbar button:hover{background:#efeadf}
+#arcbar input{width:140px}
+#ctxmenu{position:fixed;z-index:12;display:flex;flex-direction:column;min-width:160px;padding:6px;border:1px solid #bdb6a6;border-radius:10px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+#ctxmenu[hidden]{display:none}
+#ctxmenu button{min-height:36px;padding:0 12px;border:0;border-radius:6px;background:none;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+#ctxmenu button:hover{background:#efeadf}
+#handles .wp{fill:#fff;stroke:#2f6fed;stroke-width:2px;vector-effect:non-scaling-stroke;pointer-events:all;cursor:move}
+#handles .wp.on{fill:#2f6fed}
+#arcbar button[hidden]{display:none}
+#panels{position:absolute;left:0;top:0;width:4266px;height:6178px;overflow:visible;pointer-events:none}
+#panels rect{fill:#e6e2d8;pointer-events:all;cursor:grab}
+.tx.editing{user-select:text;-webkit-user-select:text;cursor:text;outline:1.5px solid #4a7cf7;outline-offset:2px;background:#fff;border-radius:3px;z-index:7}
+#tbar{position:fixed;z-index:30;display:flex;gap:2px;background:#fff;border:1px solid #d8d4c8;border-radius:8px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#tbar button{border:0;background:none;width:28px;height:24px;border-radius:5px;font-size:15px;cursor:pointer}
+#tbar button:hover{background:#eee}
+#handles .eh{fill:#fff;stroke:#4a7cf7;stroke-width:2.5px;cursor:move;pointer-events:all;vector-effect:non-scaling-stroke}
+/* the diagram sits on a tall frame sized to its content; the canvas around it is a different colour */
+#frame{position:absolute;background:#f4f0e7;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 10px 40px rgba(0,0,0,.18);pointer-events:none}
+
+/* read-only embed (?static): no controls, no frame, no interaction */
+html.static,html.static body{background:#f4f0e7}
+html.static #frame{visibility:hidden}
+html.static #view{pointer-events:none;cursor:default}
+html.static .n{pointer-events:auto}
+html.static #ctl,html.static #hint{display:none}

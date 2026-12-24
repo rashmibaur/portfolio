@@ -293,6 +293,33 @@
     }
   },
   {
+    "slug": "farming-futures",
+    "title": "Data narrative - Farming futures",
+    "desc": "An interactive visual essay breaking down the complex ecosystem, policies, and disparities shaping rural lives.",
+    "tags": [
+      "Data visualisation",
+      "Interactive data story",
+      "Systems thinking"
+    ],
+    "meta": {
+      "Context": "Academic project, NID Bengaluru",
+      "Time": "3 months",
+      "Team": "4 members",
+      "Tools": "Kumu, Figma, Procreate, Illustrator, Flourish, Excel"
+    },
+    "accent": "#3d5a2a",
+    "tint": "#f6f2e9",
+    "video": false,
+    "dark": "#26361f",
+    "progress": true,
+    "media": {
+      "video": "/f/assets/6C4Hq29JCHsoQWqS95QjjRoMEg.mp4",
+      "poster": "/f/images/z4idOS0hHa3eGVD3HVW8mboRI.png"
+    },
+    "bodyClass": "ffp",
+    "fonts": "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Barlow+Condensed:wght@600;700&display=swap"
+  },
+  {
     "slug": "bosch",
     "title": "BI dashboard for mobility marketing",
     "desc": "Designing a single source of truth for marketing teams to track, analyze, and optimize automotive campaigns.",
