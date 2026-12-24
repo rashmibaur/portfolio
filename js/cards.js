@@ -180,8 +180,8 @@ function grow() {   // Framer fixes the heights around the grid; let them follow
   while ((e = e.parentElement) && e !== document.body && getComputedStyle(e).position !== "static") e.style.height = "auto";
 }
 
-function init() {
-  const g = grid(); if (!g || !cardOf("smart-bulb")) return false;
+function addCards() {
+  const g = grid();
   // placeholder cards: clone the plain template card, then give it its own title/link
   [["kapsy-ai", "AI platform for asynchronous coaching & practice"], ["philips", "Healthcare service operations and intelligence platform"], ["farming-futures", "Data narrative - Farming futures"]].forEach(([slug, title]) => {
     if (cardOf(slug)) return;
@@ -201,8 +201,14 @@ function init() {
     g.appendChild(c);
   });
   HIDDEN.forEach((slug) => { const a = cardOf(slug); if (a) a.style.display = "none"; });
-  const align = () => { Object.keys(META).forEach((slug) => { const a = cardOf(slug); if (a) decorate(a, slug); }); fit(); };   // decorate again on each pass: Framer can re-render a card after the first one and drop its tags
+}
+
+function init() {
+  const ready = () => grid() && cardOf("smart-bulb"); if (!ready()) return false;
+  const align = () => { if (!ready()) return; addCards(); Object.keys(META).forEach((slug) => { const a = cardOf(slug); if (a) decorate(a, slug); }); fit(); };   // decorate again on each pass: Framer can re-render a card after the first one and drop its tags
   align(); grow(); setTimeout(() => { align(); grow(); }, 600); [2000, 4500].forEach((ms) => setTimeout(align, ms));   // late re-fit: videos and images finish loading after the first passes and can change the box heights addEventListener("resize", () => setTimeout(align, 150));
+  // on a slow load Framer can redraw the grid after these passes, which drops the added cards: put them back
+  new MutationObserver(() => { if (ready() && !cardOf("philips")) { align(); grow(); } }).observe(document.body, { childList: true, subtree: true });
   return true;
 }
 let tries = 0; const iv = setInterval(() => { if (init() || ++tries > 80) clearInterval(iv); }, 150);
