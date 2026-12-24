@@ -215,6 +215,35 @@ function init() {
 }
 let tries = 0; const iv = setInterval(() => { if (init() || ++tries > 80) clearInterval(iv); }, 150);
 
+// "Selected works" opening: a semicircle that spreads into a full rectangle as the page scrolls, with the heading pinned mid-screen meanwhile.
+// Framer's own version runs on a timer and changes height, so its styles are overridden here
+(function opening() {
+  const SHAPE = ".framer-1qutm3h-container", TEXT = ".framer-1vjolxy", HALF = 48;   // HALF: half the height of the heading block
+  const st = document.createElement("style");
+  st.textContent = `.framer-72rtr7{overflow:clip!important}
+${SHAPE}{height:calc(var(--rb-r)/2 + var(--rb-run) + ${HALF + 90}px)!important}
+${SHAPE}>div{display:flow-root!important;align-content:normal!important;height:100%!important;padding:0!important;transform:none!important;opacity:1!important;border-radius:var(--rb-now) var(--rb-now) 0 0!important}
+${TEXT}{position:sticky!important;top:calc(50vh - ${HALF}px)!important;margin-top:calc(var(--rb-r)/2 - ${HALF}px)!important;transform:none!important;opacity:var(--rb-text)!important}
+.framer-tq3s6p{margin-top:-2px!important}
+/* hero: greeting sits just above the headline, rotating text nearer the middle */
+@media(min-width:1200px){.framer-h4lxoa{top:158px!important}.framer-6ov0ce-container{translate:-12vw 0}}`;   // the overlap hides the hairline between the two lime blocks
+  document.head.appendChild(st);
+  const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion:reduce)").matches, unit = (v) => Math.min(1, Math.max(0, v));
+  let queued = false;
+  function update() {
+    queued = false;
+    const el = document.querySelector(SHAPE); if (!el) return;
+    const r = el.clientWidth / 2, run = Math.max(460, r * 0.64);
+    root.style.setProperty("--rb-r", r + "px"); root.style.setProperty("--rb-run", run + "px");
+    const past = innerHeight / 2 - (el.getBoundingClientRect().top + r / 2);   // how far the semicircle's midpoint has moved above the middle of the screen
+    root.style.setProperty("--rb-now", r * (1 - unit(past / (run * 0.9))) + "px");
+    root.style.setProperty("--rb-text", calm ? 1 : unit((past + 120) / 120));
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", queue, { passive: true }); addEventListener("resize", queue);
+  update();
+})();
+
 // footer social icons, bottom right
 (function socials() {
   const SOCIAL = [
