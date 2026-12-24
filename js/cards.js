@@ -19,7 +19,7 @@ const META = {
   "fx-story": ["Scrollytelling & Internal BI", "Enterprise People Analytics", ["bi"]],
   "electoral-bonds": ["Investigative Data Story", "Civic Tech & FinTech", ["civic"]],
   "climate-vulnerability": ["Geospatial Data Visualization", "ClimateTech & Sustainability", ["civic"]],
-  "farming-futures": ["Interactive Data Narrative", "Agriculture & Rural Development", ["civic"]],
+  "farming-futures": ["Systems & Qualitative Data Story", "AgriTech & Sustainability", ["civic"]],
   "bosch": ["Marketing Intelligence Dashboard", "Automotive & Mobility", ["bi"]],
   "kinetrack": ["Connected IoT Ecosystem", "Connected Health & IoT", ["iot"]],
   "mbti": ["Generative Art & Creative Tech", "Creative Tech & Digital Arts", ["iot"]],
@@ -31,29 +31,29 @@ const NICHE = {
   "bias-ai": ["Explainable AI", "Fairness Metrics Auditing", "Model Evaluation", "MLOps"], "metro": ["Demand Forecasting", "Trend Intelligence", "Merchandising Analytics", "B2B SaaS"],
   "shell": ["Churn Prediction", "Retention"], "kenvue": ["High-Density Data Grids", "Table Builders", "Logistics Planning", "ERP Integration"],
   "women-in-politics": ["Data Journalism", "Infographics"], "fx-story": ["Executive Storytelling", "Workforce Utilization", "Interactive Narrative"],
-  "electoral-bonds": ["Campaign Finance", "Public Data", "Political Transparency", "Network Graphs"], "climate-vulnerability": ["ESG Analytics", "Climate Risk"],
-  "farming-futures": ["Systems Thinking", "Stakeholder Mapping"], "bosch": ["B2B Marketing Analytics", "Lead Tracking"],
+  "electoral-bonds": ["Campaign Finance", "Public Data", "Political Transparency", "Network Graphs"], "climate-vulnerability": ["ESG Analytics", "Climate Risk", "Social Protection", "Geospatial Analysis"],
+  "farming-futures": ["Systems Thinking", "Qualitative Data", "Process Visualization", "Information Design"], "bosch": ["B2B Marketing Analytics", "Lead Tracking"],
   "kinetrack": ["Wearable UX", "Motion Sensor Telemetry"], "mbti": ["Generative Design", "Creative Coding"],
   "kapsy-ai": ["Video Feedback", "Mobile Practice Labs"], "philips": ["Root Cause Analytics", "Predictive Maintenance", "Asset Management", "Observability"],
 };
 const GROUPS = [["all", "All"], ["ai", "Enterprise AI & SaaS"], ["bi", "Business Intelligence (BI)"], ["civic", "Data Storytelling & Civic Tech"], ["iot", "Creative Tech & IoT"]];
 const css = document.createElement("style");
-css.textContent = `a[data-rb],a[data-rb]::after{border:0!important}a[data-rb]{border-radius:16px!important;padding:12px!important}a[href^="./"] [data-framer-name="Metro Media Holder"]{padding:0!important;border-radius:8px!important;overflow:hidden!important;background:transparent!important}a[href$="./kapsy-ai"] [data-framer-name="Metro Media Holder"],a[href$="./philips"] [data-framer-name="Metro Media Holder"]{background:#f3f3f1!important;position:relative}.rb-soon{visibility:visible!important;z-index:2;position:absolute;inset:0;display:grid;place-items:center;font:500 16px/1 "Instrument Sans",sans-serif;letter-spacing:.04em;color:rgba(17,17,17,.45)}a[href^="./"] [data-framer-name="Metro Media Holder"] .ticker-item *{border-radius:0!important}a[href^="./"] [data-framer-name="Metro Media Holder"]>div{border-radius:0!important}a[href^="./"] video{object-fit:cover!important;object-position:50% 50%!important;background:transparent!important}a[href$="./smart-bulb"]{display:none!important}a[data-slim] [data-framer-name="Metro Work Title"] h3{--framer-font-size:20.5px!important;font-size:20.5px!important}a[data-slim][href$="./kinetrack"] video{object-fit:contain!important}a[href^="./"] [data-framer-name="Metro Media Holder"] ul{gap:0!important}a[href^="./"] [data-framer-name="Metro Media Holder"]{clip-path:inset(0 round 8px)}.framer-1feqy21{overflow:visible!important}.rb-tags{display:flex;flex-wrap:wrap;gap:6px}.rb-tags span{padding:5px 9px;border-radius:99px;border:1px solid rgba(17,17,17,.25);font:12px/1 Numans,sans-serif;color:rgba(17,17,17,.66);white-space:nowrap}.rb-tags span:first-child{background:rgba(17,17,17,.07);border-color:transparent;color:#333}a[href^="./"] [data-framer-name="Metro Work One Liner"]{display:none!important}.rb-niche{font:13px/1.4 "Instrument Sans",sans-serif;color:rgba(17,17,17,.66);white-space:nowrap}
+css.textContent = `a[data-rb],a[data-rb]::after{border:0!important}a[data-rb]{border-radius:16px!important;padding:12px!important}a[href^="./"] [data-framer-name="Metro Media Holder"]{padding:0!important;border-radius:8px!important;overflow:hidden!important;background:transparent!important}a[href$="./kapsy-ai"] [data-framer-name="Metro Media Holder"],a[href$="./philips"] [data-framer-name="Metro Media Holder"]{background:#f3f3f1!important;position:relative}.rb-soon{visibility:visible!important;z-index:2;position:absolute;inset:0;display:grid;place-items:center;font:500 16px/1 "Instrument Sans",sans-serif;letter-spacing:.04em;color:rgba(17,17,17,.45)}a[href^="./"] [data-framer-name="Metro Media Holder"] .ticker-item *{border-radius:0!important}a[href^="./"] [data-framer-name="Metro Media Holder"]>div{border-radius:0!important}a[href^="./"] video{object-fit:cover!important;object-position:50% 50%!important;background:transparent!important}a[href$="./smart-bulb"]{display:none!important}a[href^="./"] [data-framer-name="Metro Media Holder"] ul{gap:0!important}a[href^="./"] [data-framer-name="Metro Media Holder"]{clip-path:inset(0 round 8px)}.framer-1feqy21{overflow:visible!important}.rb-tags{display:flex;flex-wrap:wrap;gap:6px}.rb-tags span{padding:5px 9px;border-radius:99px;border:1px solid rgba(17,17,17,.25);font:12px/1 Numans,sans-serif;color:rgba(17,17,17,.66);white-space:nowrap}.rb-tags span:first-child{background:rgba(17,17,17,.07);border-color:transparent;color:#333}a[href^="./"] [data-framer-name="Metro Work One Liner"]{display:none!important}.rb-niche{font:13px/1.4 "Instrument Sans",sans-serif;color:rgba(17,17,17,.66);white-space:nowrap}
 a[data-box]{gap:14px!important}a[data-box] [data-framer-name="Metro Work Title"] h3{--framer-line-height:1.12em!important;line-height:1.12!important}
-/* 2x2 and smaller: text only */
-a:is([data-box="2x2"],[data-box="2x1"],[data-box="1x1"]) [data-framer-name="Metro Media Holder"]{display:none!important}a:is([data-box="2x2"],[data-box="2x1"],[data-box="1x1"]) [data-framer-name="Metro Work Copy"]{flex:1 1 0!important}
+/* 2x2 and smaller, and anything one row tall: text only */
+a:is([data-box="2x2"],[data-box$="x1"]) [data-framer-name="Metro Media Holder"]{display:none!important}a:is([data-box="2x2"],[data-box$="x1"]) [data-framer-name="Metro Work Copy"]{flex:1 1 0!important}
 a:is([data-box="2x1"],[data-box="1x1"]) .rb-niche{display:none}a[data-box="2x2"] .rb-niche{font-size:12px}
 a[data-box="2x2"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:19px!important;font-size:19px!important}a[data-box="1x1"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:13px!important;font-size:13px!important}
 a[data-box="2x2"] .rb-tags{margin-top:auto}a[data-box="2x2"] .rb-tags{gap:5px}a[data-box="2x2"] .rb-tags span{font-size:11px;padding:4.5px 8px}
-a:is([data-box="2x2"],[data-box="2x1"],[data-box="1x1"]){background:#f9ffdf!important}a:is([data-box="2x2"],[data-box="2x1"],[data-box="1x1"]) .rb-tags span:first-child{background:rgba(21,23,15,.09)}
+a:is([data-box="2x2"],[data-box$="x1"]){background:#f9ffdf!important}a:is([data-box="2x2"],[data-box$="x1"]) .rb-tags span:first-child{background:rgba(21,23,15,.09)}
 /* cards bigger than 2x2: heading on one line; the longest one at each width sets the size */
-a:is([data-box^="5"],[data-box^="3"]) [data-framer-name="Metro Work Title"] h3{white-space:nowrap!important}a[data-box^="5"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:20px!important;font-size:20px!important}a[data-rb]:not([data-box],[data-slim]) [data-framer-name="Metro Work Title"] h3{--framer-font-size:20px!important;font-size:20px!important;white-space:nowrap!important}a[data-box="3x3"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:16px!important;font-size:16px!important}a[data-box="3x2"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:14.5px!important;font-size:14.5px!important}
+a:is([data-box^="5"],[data-box^="3"]) [data-framer-name="Metro Work Title"] h3{white-space:nowrap!important}a[data-box^="5"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:20px!important;font-size:20px!important}a:is([data-box="3x3"],[data-box="3x1"]) [data-framer-name="Metro Work Title"] h3{--framer-font-size:16px!important;font-size:16px!important}a[data-box="3x2"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:14.5px!important;font-size:14.5px!important}
 /* three-column cards: both tags on one line; the longest pair (Farming futures) sets the size */
-a:is([data-box="3x3"],[data-box="3x2"],[data-slim]) .rb-tags{flex-wrap:nowrap;gap:4px}a:is([data-box="3x3"],[data-box="3x2"],[data-slim]) .rb-tags span{font-size:9.5px;letter-spacing:-.025em;padding:4px 5px}a[data-slim] .rb-tags span{font-size:10px;padding:4px 6px}
-a[data-box="3x2"]{gap:10px!important}a[data-box="3x2"] [data-framer-name="Metro Work Copy"]{gap:8px!important}
-a[data-box="2x1"] [data-framer-name="Metro Work Copy"]{gap:4px!important;justify-content:space-between}a[data-box="2x1"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:14px!important;font-size:14px!important}a[data-box="2x1"] .rb-tags{gap:3px}a[data-box="2x1"] .rb-tags span{font-size:10px;padding:3px 7px}a[data-box="1x1"] [data-framer-name="Metro Work Copy"]{gap:3px!important;justify-content:space-between}a[data-box="1x1"] .rb-tags span{font-size:9px;letter-spacing:-.025em;padding:4px 6px}a[data-box="1x1"] .rb-tags span+span{display:none}
+a[data-box^="3"] .rb-tags{flex-wrap:nowrap;gap:4px}a[data-box^="3"] .rb-tags span{font-size:9.5px;letter-spacing:-.025em;padding:4px 5px}
+a[data-box="3x2"][href$="./kenvue"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:13px!important;font-size:13px!important}a[data-box="3x2"]{gap:10px!important}a[data-box="3x2"] [data-framer-name="Metro Work Copy"]{gap:8px!important}
+a[data-box="3x1"] [data-framer-name="Metro Work Copy"]{gap:6px!important;justify-content:space-between}a[data-box="2x1"] [data-framer-name="Metro Work Copy"]{gap:4px!important;justify-content:space-between}a[data-box="2x1"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:14px!important;font-size:14px!important}a[data-box="2x1"] .rb-tags{gap:3px}a[data-box="2x1"] .rb-tags span{font-size:10px;padding:3px 7px}a[data-box="1x1"] [data-framer-name="Metro Work Copy"]{gap:3px!important;justify-content:space-between}a[data-box="1x1"] .rb-tags span{font-size:9px;letter-spacing:-.025em;padding:4px 6px}a[data-box="1x1"] .rb-tags span+span{display:none}
 /* make the rounded corners visible on every video: crop the pale strip at the edge of the recordings, and tint the white recordings so they do not vanish into the white card */
-a[data-rb] [data-framer-name="Metro Media Holder"] video{transform:scale(1.008)}a:is([href$="./kenvue"],[href$="./kinetrack"],[href$="./farming-futures"]) [data-framer-name="Metro Media Holder"],a:is([href$="./kenvue"],[href$="./kinetrack"],[href$="./farming-futures"]) [data-framer-name="Metro Media Holder"]>div{background:#f1f1ef!important}a:is([href$="./kenvue"],[href$="./kinetrack"],[href$="./farming-futures"]) [data-framer-name="Metro Media Holder"] video{mix-blend-mode:multiply}/* the phone sits a little left and low in its recording */a[data-box][href$="./kinetrack"] video{object-position:35% 50%!important;transform-origin:50% 100%}a[data-slim][href$="./kinetrack"] [data-framer-name="Metro Media Holder"] video{clip-path:inset(3px);object-position:58% 50%!important}a[href$="./philips"] [data-framer-name="Metro Media Holder"] video{transform-origin:0 50%}
+a[data-rb] [data-framer-name="Metro Media Holder"] video{transform:scale(1.008)}a:is([href$="./kenvue"],[href$="./kinetrack"],[href$="./farming-futures"]) [data-framer-name="Metro Media Holder"],a:is([href$="./kenvue"],[href$="./kinetrack"],[href$="./farming-futures"]) [data-framer-name="Metro Media Holder"]>div{background:#f1f1ef!important}a:is([href$="./kenvue"],[href$="./kinetrack"],[href$="./farming-futures"]) [data-framer-name="Metro Media Holder"] video{mix-blend-mode:multiply}/* the phone sits a little left and low in its recording */a[data-box][href$="./kinetrack"] video{object-position:35% 50%!important;transform-origin:50% 100%}a[href$="./philips"] [data-framer-name="Metro Media Holder"] video{transform-origin:0 50%}
 .rb-chips{display:flex;flex-wrap:wrap;gap:10px}.rb-chips button{padding:10px 18px;border-radius:99px;border:1px solid rgba(17,17,17,.35);background:transparent;font:500 15px/1 "Instrument Sans",sans-serif;color:#111;cursor:pointer;transition:background .2s,color .2s}.rb-chips button:hover{background:rgba(17,17,17,.08)}.rb-chips button.on{background:#fff;color:#111;border-color:#fff}`;
 document.head.appendChild(css);
 
@@ -68,8 +68,8 @@ function decorate(a, slug) {   // two tags per card: category, then primary indu
   a.dataset.oldh = holder.getBoundingClientRect().height;
   holder.style.display = "none";
   const t = document.createElement("div"); t.className = "rb-tags";
-  m.slice(0, 2).forEach((x) => { const s = document.createElement("span"); s.textContent = BENTO?.[slug]?.[2] === 1 ? x.split(" & ")[0] : x; t.appendChild(s); });   // a one-column card only has room for the first half
-  const n = document.createElement("div"); n.className = "rb-niche"; n.textContent = NICHE[slug].slice(0, LAYOUT.flat().find(([x]) => x === slug)?.[1] > 1 ? 4 : 2).join("\u2002\u00b7\u2002");
+  (CFG?.tags[slug] || m.slice(0, 2)).forEach((x) => { const s = document.createElement("span"); s.textContent = BENTO[slug]?.[2] === 1 ? x.split(" & ")[0] : x; t.appendChild(s); });   // a one-column card only has room for the first half
+  const n = document.createElement("div"); n.className = "rb-niche"; n.textContent = (CFG?.niche[slug] || NICHE[slug]).slice(0, BENTO[slug]?.[2] > 3 ? 4 : 2).join("\u2002\u00b7\u2002");
   holder.after(n, t);
 }
 
@@ -85,16 +85,19 @@ const VIEW = (() => {
 })();
 const VIEWS = {
   datastorytelling: {
-    layout: [
-      [["bias-ai", 1.5], ["fx-story", 1.5]],
-      [["women-in-politics", 1], ["climate-vulnerability", 1], ["farming-futures", 1]],
-      [["electoral-bonds", 1.5], ["philips", 1.5]],
-      [["mbti", 1], ["kenvue", 1], ["metro", 1]],
-      [["shell", 1], ["bosch", 1], ["kinetrack", 1]],
-      [["kapsy-ai", 2]],   // hidden for now (see HIDDEN)
-    ],
+    layout: {   // same format as BENTO below
+      "farming-futures": [1, 1, 5, 3], "women-in-politics": [6, 1, 3, 2], "mbti": [9, 1, 2, 2],
+      "fx-story": [6, 3, 5, 3], "climate-vulnerability": [1, 4, 5, 3],
+      "bias-ai": [6, 6, 3, 2], "metro": [9, 6, 2, 2],
+      "shell": [1, 7, 2, 2], "electoral-bonds": [3, 7, 3, 2],
+      "kenvue": [6, 8, 3, 2], "philips": [9, 8, 2, 2],
+      "kinetrack": [1, 9, 3, 1], "bosch": [4, 9, 2, 1],
+    },
+    niche: { "metro": ["Trend Intelligence", "B2B SaaS"], "philips": ["Asset Management", "Observability"], "mbti": ["Creative Coding", "Algorithmic Art"] },   // pairs that fit a 2x2 card
+    tags: { "bias-ai": ["Enterprise AI", "AI Infrastructure & Governance"] },   // the full category is too long for one line on a 3x2 card
     headline: ["Informati", "on"],   // "Information" in the 10 letter boxes of "Experience", so the animated headline keeps its element count
-    pills: { "Prototyping": "Scrollytelling", "AI-first products": "Information design" },
+    pills: { "Prototyping": "Scrollytelling", "AI-first products": "Information design",
+      "A few projects where product thinking, systems, and storytelling meet.": "A few projects where data, research, and visual storytelling meet." },   // the line under "Selected works"
     blurb: ["years as an information designer translating ", "complex datasets, civic research", ", and ", "algorithms into visual stories."],
   },
 };
@@ -116,7 +119,7 @@ function patchHero() {
   document.querySelectorAll('a[href*="rashmi%20resume"]').forEach((a) => a.setAttribute("href", "/media/rashmi-resume-data-storytelling.pdf"));
   document.querySelectorAll("p").forEach((p) => {   // the pills are named differently per pill, so match on their text
     const n = p.firstChild, k = n && n.nodeType === 3 && n.nodeValue;
-    if (k && CFG.pills[k]) set(n, CFG.pills[k]);
+    if (k && CFG.pills[k]) { set(n, CFG.pills[k]); p.style.setProperty("text-align", "center", "important"); }   // their boxes keep the width of the original text
   });
   const b = [...document.querySelectorAll("[data-framer-name='Experience Copy'] p")].find((p) => /years as a/.test(p.textContent));
   if (b) { const parts = [b.childNodes[0].firstChild, b.childNodes[1], b.childNodes[2].firstChild, b.childNodes[3]]; if (parts.every(Boolean)) parts.forEach((n, i) => set(n, CFG.blurb[i])); }
@@ -128,42 +131,18 @@ if (CFG) document.addEventListener("click", (e) => {   // Framer resets the href
 if (CFG) { patchHero(); new MutationObserver(patchHero).observe(document.documentElement, { childList: true, subtree: true, characterData: true }); }
 
 // homepage layout: a grid of 10 columns with square cells, slug: [column, row, columns wide, rows tall]. Listed in reading order
-const BENTO = CFG ? null : {
+const BENTO = CFG ? CFG.layout : {
   "bias-ai": [1, 1, 5, 4], "fx-story": [6, 1, 3, 2], "shell": [9, 1, 2, 2],
   "philips": [6, 3, 5, 3], "metro": [1, 5, 5, 3], "kenvue": [6, 6, 5, 4],
   "women-in-politics": [1, 8, 2, 2], "kinetrack": [3, 8, 3, 3], "climate-vulnerability": [1, 10, 2, 2],
   "farming-futures": [6, 10, 3, 2], "electoral-bonds": [9, 10, 2, 2],
   "bosch": [3, 11, 2, 1], "mbti": [5, 11, 1, 1],
 };
-// other views: rows of [slug, columns]; a row is three columns wide, two-card rows split evenly (1.5 each, on a 6-track grid)
-const LAYOUT = CFG ? CFG.layout : [[...Object.entries(BENTO).map(([slug, [, , w]]) => [slug, w > 3 ? 1.5 : 1]), ["kapsy-ai", 2]]];   // kapsy-ai is hidden for now (see HIDDEN)
-
-// cards with a video (width / height of each)
-const ASPECT = { "bias-ai": 1440 / 892, "metro": 1440 / 698, "kenvue": 1440 / 966, "fx-story": 1440 / 1068, "electoral-bonds": 1440 / 1092, "climate-vulnerability": 1440 / 660, "farming-futures": 1440 / 926, "kinetrack": 1440 / 870, "mbti": 960 / 434, "philips": 1600 / 742 };
-
 // image-slider cards (a Framer ticker): find the media box and the strip that scrolls inside it
 function slider(a) {
   const u = a.querySelector("ul.ticker, ul"), holder = a.querySelector("[data-framer-name='Metro Media Holder']");
   if (!u || !holder || a.querySelector("video")) return null;
   return { holder, t: u.parentElement };
-}
-
-const MEDIA_H = { slim: 168, wide: 280 };   // media height (px) of cards in three-card and two-card rows, so rows of the same kind are equally tall
-function need(a, step, gap, slim) {   // rows a card needs for its content: its text plus the fixed media height
-  const slug = (a.getAttribute("href") || "").replace("./", ""), v = a.querySelector("video");
-  const mh = slim ? MEDIA_H.slim : MEDIA_H.wide;
-  a.toggleAttribute("data-slim", slim);
-  if (v && ASPECT[slug]) {
-    const holder = v.closest("[data-framer-name='Metro Media Holder']"), cont = v.parentElement;
-    holder.style.cssText += ";width:100%;height:auto;flex:none;display:flex;align-items:stretch;min-height:0";
-    cont.style.cssText += `;width:100%;height:auto;flex:none;aspect-ratio:auto;height:${mh}px`;
-  }
-  const sl = slider(a);
-  if (sl) { sl.holder.style.cssText += `;flex:none;height:${mh}px;min-height:0`; sl.t.style.transform = ""; }
-  a.style.height = "auto"; a.style.alignSelf = "start"; a.style.gridRow = "auto";
-  const h = a.getBoundingClientRect().height;
-  a.style.height = ""; a.style.alignSelf = "";
-  return Math.ceil((h + gap) / step);
 }
 
 function placeBento(g) {   // what each size shows is set in the CSS by data-box
@@ -181,37 +160,11 @@ function placeBento(g) {   // what each size shows is set in the CSS by data-box
   });
 }
 
-function placeRows(g) {
-  const gap = 10, step = 2;   // 2px rows with no row gap, so a card's height follows its content closely; the 10px gap is added to each card's span
-  if (!g.dataset.rowh) { g.dataset.rowh = 1; g.style.gridTemplateRows = "none"; g.style.gridTemplateColumns = "repeat(6, minmax(0, 1fr))"; g.style.gridAutoRows = step + "px"; g.style.rowGap = "0px"; }
-  g.style.gridAutoFlow = "row";
-  let start = 1, idx = 0;
-  // visible cards, in layout order, packed into rows of three columns so hiding a card leaves no gap
-  const vis = LAYOUT.flat().map(([slug, w]) => [cardOf(slug), w, slug]).filter(([a]) => a && a.style.display !== "none");
-  const rows = []; let cur = [], used = 0;
-  vis.forEach((c) => { if (used + c[1] > 3) { rows.push(cur); cur = []; used = 0; } cur.push(c); used += c[1]; });
-  if (cur.length) rows.push(cur);
-  rows.forEach((row) => {
-    const n = Math.max(0, ...row.map(([a, w]) => need(a, step, gap, w === 1)));   // the row is as tall as its tallest card, so the whole grid stays a rectangle
-    let col = 1;
-    row.forEach(([a, w]) => {
-      a.style.order = idx++; a.style.gridColumn = `${col} / span ${w * 2}`; col += w * 2;
-      a.style.gridRow = `${start} / span ${n}`; a.style.height = `${n * step - gap}px`;   // minus the gap, so cards do not touch the row below
-      const v = a.querySelector("video"), holder = v && v.closest("[data-framer-name='Metro Media Holder']");
-      if (v && ASPECT[(a.getAttribute("href") || "").replace("./", "")]) {   // media takes whatever height the row gives it, the video fills it
-        holder.style.flex = "1 1 0"; holder.style.minHeight = "0";
-        v.parentElement.style.aspectRatio = "auto"; v.parentElement.style.height = "100%";
-      }
-    });
-    start += n;
-  });
-}
-
 function fit() {
   const g = grid(); if (!g) return;
-  BENTO ? placeBento(g) : placeRows(g);
+  placeBento(g);
   // image sliders: scale the strip so its height fills the media box, cropping the sides
-  LAYOUT.flat().forEach(([slug]) => {
+  Object.keys(BENTO).forEach((slug) => {
     const a = cardOf(slug), sl = a && a.style.display !== "none" && slider(a); if (!sl) return;
     sl.holder.style.flex = "1 1 0"; sl.holder.style.height = ""; sl.holder.style.minHeight = "0";
     const apply = () => requestAnimationFrame(() => {
