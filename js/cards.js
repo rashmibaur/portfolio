@@ -223,12 +223,15 @@ let tries = 0; const iv = setInterval(() => { if (init() || ++tries > 80) clearI
   st.textContent = `.framer-72rtr7{overflow:clip!important}
 ${SHAPE}{height:calc(var(--rb-r)/2 + var(--rb-run) + ${HALF + 90}px)!important}
 ${SHAPE}>div{display:flow-root!important;align-content:normal!important;height:100%!important;padding:0!important;transform:none!important;opacity:1!important;border-radius:var(--rb-now) var(--rb-now) 0 0!important}
-${TEXT}{position:sticky!important;top:calc(50vh - ${HALF}px)!important;margin-top:calc(var(--rb-r)/2 - ${HALF}px)!important;transform:none!important;opacity:var(--rb-text)!important}
+${TEXT}{position:sticky!important;top:calc(50vh - ${HALF}px)!important;margin-top:calc(var(--rb-r)/2 - ${HALF}px)!important;transform:translateY(150px)!important;opacity:0!important}
+/* same rise as the hero paragraph: 150px, with its measured spring curve */
+.rb-in ${TEXT}{transform:none!important;opacity:1!important;transition:transform 1.7s linear(0,.1 5.9%,.28 11.8%,.467 17.6%,.634 23.5%,.767 29.4%,.865 35.3%,.932 41.2%,.974 47.1%,1 53%,1.013 59%,1.013 76%,1.007 88%,1),opacity .9s linear(0,.103 11%,.277 22%,.467 33%,.634 44%,.767 56%,.865 67%,.932 78%,.974 89%,1)}
+@media(prefers-reduced-motion:reduce){${TEXT}{transform:none!important;opacity:1!important;transition:none!important}}
 .framer-tq3s6p{margin-top:-2px!important}
 /* hero: greeting sits just above the headline, rotating text nearer the middle */
 @media(min-width:1200px){.framer-h4lxoa{top:158px!important}.framer-6ov0ce-container{translate:-12vw 0}}`;   // the overlap hides the hairline between the two lime blocks
   document.head.appendChild(st);
-  const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion:reduce)").matches, unit = (v) => Math.min(1, Math.max(0, v));
+  const root = document.documentElement, unit = (v) => Math.min(1, Math.max(0, v));
   let queued = false;
   function update() {
     queued = false;
@@ -237,7 +240,7 @@ ${TEXT}{position:sticky!important;top:calc(50vh - ${HALF}px)!important;margin-to
     root.style.setProperty("--rb-r", r + "px"); root.style.setProperty("--rb-run", run + "px");
     const past = innerHeight / 2 - (el.getBoundingClientRect().top + r / 2);   // how far the semicircle's midpoint has moved above the middle of the screen
     root.style.setProperty("--rb-now", r * (1 - unit(past / (run * 0.9))) + "px");
-    root.style.setProperty("--rb-text", calm ? 1 : unit((past + 120) / 120));
+    if (past > -60) root.classList.add("rb-in"); else if (past < -innerHeight / 2) root.classList.remove("rb-in");   // reset only once the text is off screen, so it can play again
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true }); addEventListener("resize", queue);
