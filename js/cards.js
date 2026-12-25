@@ -103,6 +103,7 @@ const VIEWS = {
       "kenvue": [6, 8, 3, 2], "philips": [9, 8, 2, 2],
       "kinetrack": [1, 9, 3, 1], "bosch": [4, 9, 2, 1],
     },
+    phone: ["fx-story", "climate-vulnerability", "farming-futures", "women-in-politics", "electoral-bonds", "bias-ai", "kenvue", "mbti", "philips", "metro", "shell", "bosch", "kinetrack"],   // order of the cards on phones (Notion project list, table 3)
     niche: { "metro": ["Trend Intelligence", "B2B SaaS"], "philips": ["Asset Management", "Observability"], "mbti": ["Creative Coding", "Algorithmic Art"] },   // pairs that fit a 2x2 card
     tags: { "bias-ai": ["Enterprise AI", "AI Infrastructure & Governance"] },   // the full category is too long for one line on a 3x2 card
     headline: ["Informati", "on"],   // "Information" in the 10 letter boxes of "Experience", so the animated headline keeps its element count
@@ -148,8 +149,8 @@ const BENTO = CFG ? CFG.layout : {
   "farming-futures": [6, 10, 3, 2], "electoral-bonds": [9, 10, 2, 2],
   "bosch": [3, 11, 2, 1], "mbti": [5, 11, 1, 1],
 };
-// order of the cards on phones (Notion project list, table 2), used by css/phone.css. Views with their own layout keep that layout's order
-const PHONE_ORDER = CFG ? Object.keys(BENTO) : ["bias-ai", "philips", "kenvue", "metro", "shell", "bosch", "fx-story", "climate-vulnerability", "farming-futures", "women-in-politics", "electoral-bonds", "kinetrack", "mbti"];
+// order of the cards on phones (Notion project list, table 2), used by css/phone.css. A view has its own order in VIEWS
+const PHONE_ORDER = CFG ? CFG.phone : ["bias-ai", "philips", "kenvue", "metro", "shell", "bosch", "fx-story", "climate-vulnerability", "farming-futures", "women-in-politics", "electoral-bonds", "kinetrack", "mbti"];
 // image-slider cards (a Framer ticker): find the media box and the strip that scrolls inside it
 function slider(a) {
   const u = a.querySelector("ul.ticker, ul"), holder = a.querySelector("[data-framer-name='Metro Media Holder']");
