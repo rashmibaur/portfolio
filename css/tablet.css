@@ -1,0 +1,53 @@
+/* Home page on iPads: the desktop arrangement, sized to fill the screen from edge to edge. The media query on its link in index.html
+   decides who gets it, and js/cards.js reads the same query. #main and !important are needed to beat Framer's styles. */
+
+/* opening */
+#main .framer-1qr52cw{height:auto!important;padding:max(120px,14vh) 40px 72px!important}
+#main .framer-h4lxoa{top:0!important}
+/* "Information designer", the longer of the two headlines, is 9 times as wide as its font size */
+#main .framer-1k7echc{height:auto!important}
+#main .framer-9vgij0{width:100%!important}
+#main .framer-9vgij0 h1{--framer-font-size:min(9vw,101px)!important}
+/* the rotating text: right edge, ending above the headline so the two never meet */
+#main .framer-6ov0ce-container{position:absolute!important;top:calc(max(120px,14vh) - 86px)!important;left:auto!important;right:48px!important;translate:none!important}
+/* the tags spread into a row about 1020px wide when touched, so shrink them together until that row fits */
+#main .framer-7w3iqi-container{zoom:min(1,calc(100vw / 1100px))}
+#main .framer-14zhlsz{width:100%!important;height:auto!important;gap:24px!important;justify-content:space-between!important;padding:24px 0 24px max(0px,(100vw - 820px)*.3)!important}
+#main .framer-1gtbsgn{flex:none!important;width:auto!important;height:auto!important}
+#main .framer-1feqy21{flex:0 1 320px!important;width:auto!important;height:auto!important}
+#main :is(.framer-1okz93x,.framer-1sx6ivk,.framer-4u9i2,.framer-1gefm5d) p{--framer-font-size:clamp(16px,2vw,23px)!important}
+#main :is(.framer-cnundo,.framer-13vtb7k,.framer-1p9uvid) p{--framer-font-size:clamp(15px,1.8vw,20px)!important}
+#main .framer-78jv3s,#main .framer-1mo1anr{width:100%!important}
+#main .framer-1qr52cw:has(>.rb-dots)>canvas:not(.rb-dots){display:none}
+
+/* selected works */
+#main .framer-1r9mftz{width:100%!important;padding:0 40px!important}
+#main .framer-1r9mftz p{--framer-font-size:min(2.9vw,26px)!important;text-align:center!important}
+#main .framer-tq3s6p{padding:32px 16px!important}
+#main .framer-1qgq7vd{width:100%!important}
+
+/* narrower cards (iPad upright): text wraps where desktop keeps it on one line; js/cards.js keeps the rows tall enough */
+@media (max-width:1100px){
+#main a[data-box] [data-framer-name="Metro Work Title"] h3{white-space:normal!important}
+#main a[data-box] .rb-tags{flex-wrap:wrap}
+#main a[data-box] .rb-tags span,#main a[data-box] .rb-niche{white-space:normal}
+#main a[data-box="2x2"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:16px!important;font-size:16px!important}
+#main a:is([data-box="2x2"],[data-box="2x1"],[data-box="1x1"]) .rb-tags span{font-size:10px;letter-spacing:0;padding:4px 7px;border-radius:12px}
+#main a:is([data-box="2x1"],[data-box="1x1"]){padding:9px!important}
+#main a:is([data-box="2x1"],[data-box="1x1"]) .rb-tags span{font-size:9px;padding:3px 5px}
+#main a[data-box="1x1"] .rb-tags span{letter-spacing:-.03em;padding:3px 4px}
+#main a[data-box="1x1"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:12px!important;font-size:12px!important}
+}
+@media (max-width:900px){
+#main a[data-box="1x1"]{padding:8px 6px!important}
+#main a[data-box="1x1"] [data-framer-name="Metro Work Title"] h3{--framer-font-size:11px!important;font-size:11px!important}
+#main a[data-box="1x1"] .rb-tags span{font-size:8.5px}
+#main a[data-box="3x1"]{padding:9px!important}
+#main a[data-box="3x1"] .rb-niche{font-size:12px}
+}
+
+/* what desktop shows on hover, while a finger is down */
+@media (hover:none){
+#main a[data-box]:active{transform:translate(-4px,-4px)!important;box-shadow:4px 4px 0 0 rgba(0,0,0,.25)!important}
+#main :is(.framer-yv46x0,.framer-t0xb8e,.framer-uwk5nq):active{background:var(--token-57b07524-ab96-4e76-bf06-b89e9fcc98a0,#d9ff00)!important}
+}

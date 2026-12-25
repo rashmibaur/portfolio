@@ -87,6 +87,9 @@ const VIDEO = { "philips": ["/f/assets/philips-proto.mp4", "/f/images/philips-pr
 
 const HIDDEN = ["kapsy-ai"];   // kept in the page and in the layout list, just not displayed. Remove a slug here to show it again
 
+// who gets the phone and the iPad layout: the media queries on the two stylesheet links in index.html
+const PHONE = matchMedia(document.querySelector('link[href*="phone.css"]').media), TABLET = matchMedia(document.querySelector('link[href*="tablet.css"]').media);
+
 // ---- views: the same page with its own card order and hero text. /datastorytelling redirects to /?view=datastorytelling; the choice is kept for the tab so case-study back links stay in the view ----
 const VIEW = (() => {
   let v = new URLSearchParams(location.search).get("view");
@@ -160,7 +163,8 @@ function slider(a) {
 
 function placeBento(g) {   // what each size shows is set in the CSS by data-box
   const gap = 10, cell = (g.clientWidth + gap) / 10 - gap;
-  Object.assign(g.style, { gridTemplateColumns: "repeat(10, minmax(0, 1fr))", gridTemplateRows: "none", gridAutoRows: cell + "px", gap: gap + "px" });
+  // iPads: cells narrower than on desktop get taller rows, so the text still fits
+  Object.assign(g.style, { gridTemplateColumns: "repeat(10, minmax(0, 1fr))", gridTemplateRows: "none", gridAutoRows: (!TABLET.matches ? cell : cell < 75 ? 138 : cell < 98 ? 122 : Math.max(cell, 106)) + "px", gap: gap + "px" });
   Object.entries(BENTO).forEach(([slug, [x, y, w, h]], i) => {
     const a = cardOf(slug); if (!a) return;
     a.dataset.box = `${w}x${h}`;
@@ -244,7 +248,7 @@ ${TEXT}{position:sticky!important;top:calc(50vh - ${HALF}px)!important;margin-to
 /* hero: greeting sits just above the headline, rotating text nearer the middle */
 @media(min-width:1200px){.framer-h4lxoa{top:158px!important}.framer-6ov0ce-container{translate:-12vw 0}}`;   // the overlap hides the hairline between the two lime blocks
   document.head.appendChild(st);
-  const phone = matchMedia("(max-width:809px)"), root = document.documentElement, unit = (v) => Math.min(1, Math.max(0, v));
+  const phone = PHONE, root = document.documentElement, unit = (v) => Math.min(1, Math.max(0, v));
   let queued = false;
   function update() {
     queued = false;
@@ -260,10 +264,10 @@ ${TEXT}{position:sticky!important;top:calc(50vh - ${HALF}px)!important;margin-to
   update();
 })();
 
-// phones: the hero's dotted background, redrawn for a finger. Framer's version (still used on desktop) is made for a mouse
+// phones and iPads: the hero's dotted background, redrawn for a finger. Framer's version (still used on desktop) is made for a mouse
 // and stops as soon as a touch turns into a scroll. This one is a soft glow that trails the finger and fades out
 (function phoneDots() {
-  const phone = matchMedia("(max-width:809px)");
+  const on = () => PHONE.matches || (TABLET.matches && matchMedia("(pointer:coarse)").matches);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const GAP = 15, REACH = 100, PUSH = 6, TINT = 0.55;   // px, px, px, share of full purple at the centre
   let cv, x = 0, y = 0, tx = 0, ty = 0, touching = false, glow = 0, last = 0, raf = 0;
@@ -287,7 +291,7 @@ ${TEXT}{position:sticky!important;top:calc(50vh - ${HALF}px)!important;margin-to
   }
   function mount() {   // also puts the canvas back if Framer redraws the section
     const hero = document.querySelector(".framer-1qr52cw");
-    if (!phone.matches) { if (cv) cv.remove(); cv = null; return; }
+    if (!on()) { if (cv) cv.remove(); cv = null; return; }
     if (!hero || (cv && cv.parentElement === hero)) return;
     if (!cv) { cv = document.createElement("canvas"); cv.className = "rb-dots"; cv.setAttribute("aria-hidden", "true"); cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0"; ro.observe(cv); }
     hero.prepend(cv); kick();
@@ -303,9 +307,17 @@ ${TEXT}{position:sticky!important;top:calc(50vh - ${HALF}px)!important;margin-to
   // touch events, not pointer events: they keep coming while the page scrolls under the finger
   addEventListener("touchstart", touch, { passive: true }); addEventListener("touchmove", touch, { passive: true });
   addEventListener("touchend", end); addEventListener("touchcancel", end);
-  phone.addEventListener("change", mount);
+  [PHONE, TABLET].forEach((q) => q.addEventListener("change", mount));
   mount(); [600, 2000, 4500].forEach((ms) => setTimeout(mount, ms));
 })();
+
+// iPads: a tap on the "What I do" tags spreads them out, as hovering does on desktop; a tap anywhere else gathers them again.
+// Framer listens for the mouse, so pass the touch on as one
+document.addEventListener("touchend", (e) => {
+  const deck = TABLET.matches && document.querySelector("#main .framer-7w3iqi-container .framer-2neFJ > div"); if (!deck) return;
+  const inside = deck.parentElement.contains(e.target);
+  deck.dispatchEvent(new MouseEvent(inside ? "mouseover" : "mouseout", { bubbles: true, relatedTarget: document.body }));
+}, { passive: true });
 
 // footer social icons, bottom right
 (function socials() {
