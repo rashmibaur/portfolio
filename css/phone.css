@@ -1,0 +1,57 @@
+/* Home page on phones and small tablets. index.html loads this only at 809px and below, so desktop never sees it.
+   #main and !important are needed to beat Framer's styles and the inline sizes js/cards.js sets. */
+
+/* opening */
+#main .framer-1qr52cw{height:auto!important;padding:52px 20px 48px!important;gap:24px!important;align-items:flex-start!important}
+#main .framer-15bxmmp p{--framer-font-size:min(5.6vw,20px)!important}
+/* the rotating text: top right corner, ending above the headline. The offsets allow for the scaling, which leaves 17px of its box empty on each side */
+#main .framer-6ov0ce-container{position:absolute!important;top:-1px!important;left:auto!important;right:3px!important;scale:.7}
+#main .framer-1k7echc{height:auto!important}
+#main .framer-9vgij0{width:100%!important}
+#main .framer-9vgij0 h1{--framer-font-size:min(15.5vw,101px)!important}
+#main .framer-18x02i3{margin-top:12px}
+#main :is(.framer-18x02i3,.framer-n5cmdg) p{--framer-font-size:24px!important}
+/* the tags: straight rows that wrap, no overlap or tilt */
+#main .framer-7w3iqi-container{height:auto!important}
+#main .framer-7w3iqi-container .framer-2neFJ{display:flex!important;flex-flow:row wrap!important;justify-content:flex-start!important;gap:10px 8px!important;height:auto!important}
+/* the lime they turn on hover on desktop */
+#main .framer-7w3iqi-container .framer-2neFJ>div{background:var(--token-57b07524-ab96-4e76-bf06-b89e9fcc98a0,#d9ff00)!important}
+#main .framer-7w3iqi-container .framer-2neFJ>div{position:relative!important;inset:auto!important;transform:none!important;flex:none!important}
+#main .framer-7w3iqi-container p{--framer-font-size:14px!important;white-space:nowrap!important}
+#main .framer-14zhlsz{flex-direction:column!important;align-items:flex-start!important;width:100%!important;height:auto!important;gap:32px!important}
+#main .framer-1gtbsgn{flex:none!important;width:100%!important;height:auto!important}
+#main .framer-1feqy21{width:100%!important;height:auto!important}
+#main .framer-1gefm5d p{--framer-font-size:16px!important}
+/* sized by screen width so "Master's of Information Design at" and its button always share one line */
+#main :is(.framer-1okz93x,.framer-1sx6ivk,.framer-4u9i2) p{--framer-font-size:min(3.55vw,16px)!important}
+#main :is(.framer-1c4625x,.framer-ipuoc8,.framer-geukj4){gap:min(1.8vw,8px)!important}
+#main :is(.framer-yv46x0,.framer-t0xb8e,.framer-uwk5nq){padding-left:min(3.5vw,24px)!important;padding-right:min(3.5vw,24px)!important}
+#main :is(.framer-cnundo,.framer-13vtb7k,.framer-1p9uvid) p{--framer-font-size:min(3.3vw,15px)!important}
+#main .framer-1x2xyzc p{--framer-font-size:28px!important}
+#main .framer-78jv3s,#main .framer-1mo1anr{width:100%!important}
+/* its fade-in starts 150px lower, which is outside this shorter section, so it would never begin */
+#main .framer-78jv3s{opacity:1!important;transform:none!important}
+/* js/cards.js draws its own, livelier dots on phones; hide Framer's when they are there */
+#main .framer-1qr52cw:has(>.rb-dots)>canvas:not(.rb-dots){display:none}
+
+/* selected works */
+#main .framer-1qutm3h-container{--rb-tail:40px}
+/* the bottom padding keeps the text clear of the next block, which overlaps this one by 2px */
+#main .framer-1vjolxy{padding:0 20px 12px!important}
+#main .framer-mcw35j h2{--framer-font-size:min(8.5vw,54px)!important}
+#main .framer-1r9mftz{width:100%!important}
+#main .framer-1r9mftz p{--framer-font-size:16px!important;text-align:center!important}
+#main .framer-tq3s6p{padding:24px 16px 40px!important}
+#main .framer-1qgq7vd{display:flex!important;flex-direction:column;width:100%!important;gap:16px!important}
+
+/* every card: picture on top, then title, topics and tags, whatever its size is on desktop */
+#main a[data-box]{order:var(--phone-order)!important;width:100%!important;height:auto!important;background:#fff!important;gap:14px!important}
+#main a[data-box] [data-framer-name="Metro Media Holder"]{display:flex!important;flex:none!important;width:100%!important;height:auto!important;aspect-ratio:16/10}
+#main a[data-box] [data-framer-name="Metro Work Copy"]{flex:none!important;height:auto!important;gap:10px!important}
+#main a[data-box] [data-framer-name="Metro Work Title"] h3{--framer-font-size:20px!important;font-size:20px!important;white-space:normal!important}
+#main a[data-box] .rb-niche{display:block;font-size:14px;white-space:normal}
+#main a[data-box] .rb-tags{flex-wrap:wrap;gap:6px;margin-top:0}
+#main a[data-box] .rb-tags span{display:inline-block;font-size:12px;letter-spacing:0;padding:5px 9px}
+
+/* footer */
+#main .framer-15z5uop{padding:24px 20px 0!important}

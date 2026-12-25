@@ -1,11 +1,19 @@
 // plays each homepage card video while it is on screen (Framer's own trigger was not starting the self-hosted files)
-const vids = () => [...document.querySelectorAll("video[muted]")];
+const vids = () => [...document.querySelectorAll("#main video")];   // not video[muted]: when Framer rebuilds the page its new videos have no muted attribute, and they were being skipped
+const onScreen = new WeakSet();
+const play = (v) => { v.muted = true; v.play().catch(() => {}); };
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target;
-  if (e.isIntersecting) { v.muted = true; v.play().catch(() => {}); } else v.pause();
+  if (e.isIntersecting) { onScreen.add(v); play(v); } else { onScreen.delete(v); v.pause(); }
 }), { threshold: 0.35 });
 const seen = new WeakSet();
-const scan = () => vids().forEach((v) => { if (!seen.has(v)) { seen.add(v); io.observe(v); } });
+const scan = () => vids().forEach((v) => {
+  if (seen.has(v)) return;
+  seen.add(v);
+  if (!v.poster && /pJK59eY7dfhDx1iZgfwIPutC6eU/.test(v.src)) v.poster = "/f/images/bias-ai-poster.webp";   // the only card video exported without a still picture
+  v.addEventListener("emptied", () => { if (onScreen.has(v)) play(v); });   // Framer can swap the file address after playback has started, which stops the video
+  io.observe(v);
+});
 scan();
 new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
 
@@ -140,6 +148,8 @@ const BENTO = CFG ? CFG.layout : {
   "farming-futures": [6, 10, 3, 2], "electoral-bonds": [9, 10, 2, 2],
   "bosch": [3, 11, 2, 1], "mbti": [5, 11, 1, 1],
 };
+// order of the cards on phones (Notion project list, table 2), used by css/phone.css. Views with their own layout keep that layout's order
+const PHONE_ORDER = CFG ? Object.keys(BENTO) : ["bias-ai", "philips", "kenvue", "metro", "shell", "bosch", "fx-story", "climate-vulnerability", "farming-futures", "women-in-politics", "electoral-bonds", "kinetrack", "mbti"];
 // image-slider cards (a Framer ticker): find the media box and the strip that scrolls inside it
 function slider(a) {
   const u = a.querySelector("ul.ticker, ul"), holder = a.querySelector("[data-framer-name='Metro Media Holder']");
@@ -153,6 +163,7 @@ function placeBento(g) {   // what each size shows is set in the CSS by data-box
   Object.entries(BENTO).forEach(([slug, [x, y, w, h]], i) => {
     const a = cardOf(slug); if (!a) return;
     a.dataset.box = `${w}x${h}`;
+    a.style.setProperty("--phone-order", PHONE_ORDER.indexOf(slug));
     Object.assign(a.style, { order: i, gridColumn: `${x} / span ${w}`, gridRow: `${y} / span ${h}`, height: "auto", minHeight: "0", alignSelf: "stretch" });
     const v = a.querySelector("video"), holder = v && v.closest("[data-framer-name='Metro Media Holder']");
     if (holder) {
@@ -208,7 +219,8 @@ function addCards() {
 function init() {
   const ready = () => grid() && cardOf("smart-bulb"); if (!ready()) return false;
   const align = () => { if (!ready()) return; addCards(); Object.keys(META).forEach((slug) => { const a = cardOf(slug); if (a) decorate(a, slug); }); fit(); };   // decorate again on each pass: Framer can re-render a card after the first one and drop its tags
-  align(); grow(); setTimeout(() => { align(); grow(); }, 600); [2000, 4500].forEach((ms) => setTimeout(align, ms));   // late re-fit: videos and images finish loading after the first passes and can change the box heights addEventListener("resize", () => setTimeout(align, 150));
+  align(); grow(); setTimeout(() => { align(); grow(); }, 600); [2000, 4500].forEach((ms) => setTimeout(align, ms));   // late re-fit: videos and images finish loading after the first passes and can change the box heights
+  addEventListener("resize", () => setTimeout(align, 150));
   // on a slow load Framer can redraw the grid after these passes, which drops the added cards: put them back
   new MutationObserver(() => { if (ready() && !cardOf("philips")) { align(); grow(); } }).observe(document.body, { childList: true, subtree: true });
   return true;
@@ -221,7 +233,7 @@ let tries = 0; const iv = setInterval(() => { if (init() || ++tries > 80) clearI
   const SHAPE = ".framer-1qutm3h-container", TEXT = ".framer-1vjolxy", HALF = 48;   // HALF: half the height of the heading block
   const st = document.createElement("style");
   st.textContent = `.framer-72rtr7{overflow:clip!important}
-${SHAPE}{height:calc(var(--rb-r)/2 + var(--rb-run) + ${HALF + 90}px)!important}
+${SHAPE}{height:calc(var(--rb-r)/2 + var(--rb-run) + ${HALF}px + var(--rb-tail,90px))!important}
 ${SHAPE}>div{display:flow-root!important;align-content:normal!important;height:100%!important;padding:0!important;transform:none!important;opacity:1!important;border-radius:var(--rb-now) var(--rb-now) 0 0!important}
 ${TEXT}{position:sticky!important;top:calc(50vh - ${HALF}px)!important;margin-top:calc(var(--rb-r)/2 - ${HALF}px)!important;transform:translateY(150px)!important;opacity:0!important}
 /* same rise as the hero paragraph: 150px, with its measured spring curve */
@@ -231,20 +243,67 @@ ${TEXT}{position:sticky!important;top:calc(50vh - ${HALF}px)!important;margin-to
 /* hero: greeting sits just above the headline, rotating text nearer the middle */
 @media(min-width:1200px){.framer-h4lxoa{top:158px!important}.framer-6ov0ce-container{translate:-12vw 0}}`;   // the overlap hides the hairline between the two lime blocks
   document.head.appendChild(st);
-  const root = document.documentElement, unit = (v) => Math.min(1, Math.max(0, v));
+  const phone = matchMedia("(max-width:809px)"), root = document.documentElement, unit = (v) => Math.min(1, Math.max(0, v));
   let queued = false;
   function update() {
     queued = false;
     const el = document.querySelector(SHAPE); if (!el) return;
-    const r = el.clientWidth / 2, run = Math.max(460, r * 0.64);
+    const r = el.clientWidth / 2, run = Math.max(phone.matches ? 180 : 460, r * 0.64), lead = phone.matches ? 120 : 0;   // phones: a shorter section, so the spread starts a little earlier to stay smooth
     root.style.setProperty("--rb-r", r + "px"); root.style.setProperty("--rb-run", run + "px");
     const past = innerHeight / 2 - (el.getBoundingClientRect().top + r / 2);   // how far the semicircle's midpoint has moved above the middle of the screen
-    root.style.setProperty("--rb-now", r * (1 - unit(past / (run * 0.9))) + "px");
+    root.style.setProperty("--rb-now", r * (1 - unit((past + lead) / (run * 0.9 + lead))) + "px");
     if (past > -60) root.classList.add("rb-in"); else if (past < -innerHeight / 2) root.classList.remove("rb-in");   // reset only once the text is off screen, so it can play again
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true }); addEventListener("resize", queue);
   update();
+})();
+
+// phones: the hero's dotted background, redrawn for a finger. Framer's version (still used on desktop) is made for a mouse
+// and stops as soon as a touch turns into a scroll. This one is a soft glow that trails the finger and fades out
+(function phoneDots() {
+  const phone = matchMedia("(max-width:809px)");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const GAP = 15, REACH = 100, PUSH = 6, TINT = 0.55;   // px, px, px, share of full purple at the centre
+  let cv, x = 0, y = 0, tx = 0, ty = 0, touching = false, glow = 0, last = 0, raf = 0;
+  const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(draw); } };
+  function draw(now) {
+    raf = 0; if (!cv || !cv.isConnected) return;
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight, c = cv.getContext("2d");
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    glow += ((touching ? 1 : 0) - glow) * (1 - Math.exp(-dt * (touching ? 7 : 3)));   // eases in, fades out slower
+    const follow = 1 - Math.exp(-dt * 11); x += (tx - x) * follow; y += (ty - y) * follow;
+    for (let j = GAP / 2; j < h + GAP; j += GAP) for (let i = GAP / 2; i < w + GAP; i += GAP) {
+      const dx = i - x, dy = j - y, d = Math.hypot(dx, dy) || 1, t = Math.min(1, d / REACH), k = 1 - t;
+      const e = k * k * (3 - 2 * k) * glow, push = 6.75 * t * k * k * PUSH * glow;   // the push is zero under the finger and at the edge, so no hole opens
+      c.beginPath(); c.arc(i + dx / d * push, j + dy / d * push, 2 + e * 1.3, 0, 7);
+      c.fillStyle = `rgba(${244 - 38 * e * TINT}, ${244 * (1 - e * TINT)}, ${250 + 5 * e * TINT}, ${0.68 + 0.2 * e})`; c.fill();
+      if (e < 0.2) { c.strokeStyle = `rgba(190,190,210,${0.22 * (1 - e * 5)})`; c.lineWidth = 0.6; c.stroke(); }
+    }
+    if (touching || glow > 0.005) raf = requestAnimationFrame(draw); else glow = 0;
+  }
+  function mount() {   // also puts the canvas back if Framer redraws the section
+    const hero = document.querySelector(".framer-1qr52cw");
+    if (!phone.matches) { if (cv) cv.remove(); cv = null; return; }
+    if (!hero || (cv && cv.parentElement === hero)) return;
+    if (!cv) { cv = document.createElement("canvas"); cv.className = "rb-dots"; cv.setAttribute("aria-hidden", "true"); cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0"; ro.observe(cv); }
+    hero.prepend(cv); kick();
+  }
+  const ro = new ResizeObserver(kick);
+  const touch = (e) => {
+    if (!cv || !e.target.closest || !e.target.closest(".framer-1qr52cw")) return;
+    const t = e.touches[0], r = cv.getBoundingClientRect(); tx = t.clientX - r.left; ty = t.clientY - r.top; touching = true;
+    if (glow < 0.05) { x = tx; y = ty; }   // a fresh touch starts under the finger instead of sliding over from the last one
+    kick();
+  };
+  const end = () => { touching = false; };
+  // touch events, not pointer events: they keep coming while the page scrolls under the finger
+  addEventListener("touchstart", touch, { passive: true }); addEventListener("touchmove", touch, { passive: true });
+  addEventListener("touchend", end); addEventListener("touchcancel", end);
+  phone.addEventListener("change", mount);
+  mount(); [600, 2000, 4500].forEach((ms) => setTimeout(mount, ms));
 })();
 
 // footer social icons, bottom right
